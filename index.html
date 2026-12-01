@@ -739,7 +739,199 @@ audio{width:100%;margin-top:8px;height:40px}.compare{display:grid;grid-template-
  <div class="row"><button class="btn secondary" id="reaCheckService" type="button">Vérifier le service REA</button><button class="btn" id="reaAnalyzeVideo" type="button" disabled>Analyser la vidéo avec REA</button></div>
  <div class="status" id="reaStatus" role="status">Service REA non configuré. Aucun faux résultat n'est affiché.</div>
  <a id="reaReportDownload" hidden download="MELOVA_REA_rapport.zip">⬇ Télécharger le rapport REA</a>
+
+ <div class="filebox" id="reaScenarioStudio" style="margin-top:16px;border:1px solid #8a713b">
+  <h3 style="margin-top:0">🎬 SCÉNARIO → FILM / SÉRIE</h3>
+  <p class="hint">Importe un scénario ou colle son texte. MELOVA le découpe en scènes et prépare une fiche de production structurée. Cette étape fonctionne localement dans le navigateur ; la génération effective des images et séquences vidéo nécessitera ensuite un moteur vidéo connecté.</p>
+  <div class="grid">
+   <div class="filebox">
+    <label for="reaScenarioFormat">Type de production</label>
+    <select id="reaScenarioFormat" style="width:100%;padding:10px;border-radius:9px;background:#15130f;color:var(--white);border:1px solid var(--line)">
+     <option value="Film">Film</option><option value="Série">Série</option>
+    </select>
+   </div>
+   <div class="filebox">
+    <label for="reaScenarioTitle">Titre du film ou de la série</label>
+    <input id="reaScenarioTitle" type="text" maxlength="120" placeholder="Titre du projet" style="width:100%;padding:10px;border-radius:9px;background:#15130f;color:var(--white);border:1px solid var(--line)">
+   </div>
+   <div class="filebox">
+    <label for="reaScenarioSeason">Saison (pour une série)</label>
+    <input id="reaScenarioSeason" type="number" min="1" step="1" placeholder="1" style="width:100%;padding:10px;border-radius:9px;background:#15130f;color:var(--white);border:1px solid var(--line)">
+   </div>
+   <div class="filebox">
+    <label for="reaScenarioEpisode">Épisode (pour une série)</label>
+    <input id="reaScenarioEpisode" type="number" min="1" step="1" placeholder="1" style="width:100%;padding:10px;border-radius:9px;background:#15130f;color:var(--white);border:1px solid var(--line)">
+   </div>
+  </div>
+  <div class="filebox" id="reaWriteScenario" style="margin-top:12px;border:1px solid #b18a43">
+   <h3 style="margin-top:0">✍️ ÉCRIRE LE SCÉNARIO — créer scène par scène</h3>
+   <p class="hint">Crée ton film ou ta série directement ici. Rédige chaque scène avec son lieu, son moment, ses actions et ses dialogues, puis ajoute-la au scénario complet.</p>
+   <div class="grid">
+    <div><label for="reaWriteSceneType">Intérieur / extérieur</label><select id="reaWriteSceneType" style="width:100%;padding:10px;border-radius:9px;background:#15130f;color:var(--white);border:1px solid var(--line)"><option value="INT.">INT. — Intérieur</option><option value="EXT.">EXT. — Extérieur</option><option value="INT./EXT.">INT./EXT. — Les deux</option></select></div>
+    <div><label for="reaWriteScenePlace">Lieu de la scène</label><input id="reaWriteScenePlace" type="text" maxlength="120" placeholder="Ex. MAISON D’AMINA, SALON" style="width:100%;box-sizing:border-box;padding:10px;border-radius:9px;background:#15130f;color:var(--white);border:1px solid var(--line)"></div>
+    <div><label for="reaWriteSceneTime">Moment</label><select id="reaWriteSceneTime" style="width:100%;padding:10px;border-radius:9px;background:#15130f;color:var(--white);border:1px solid var(--line)"><option>JOUR</option><option>NUIT</option><option>MATIN</option><option>SOIR</option><option>CRÉPUSCULE</option></select></div>
+   </div>
+   <label for="reaWriteSceneBody" style="display:block;margin-top:10px">Actions, descriptions et dialogues</label>
+   <textarea id="reaWriteSceneBody" rows="7" placeholder="Amina entre dans le salon. Elle regarde autour d’elle.
+
+AMINA
+Où est-ce que j’ai posé mon téléphone ?" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;background:#15130f;color:var(--white);border:1px solid var(--line);font:inherit;resize:vertical"></textarea>
+   <div class="row" style="margin-top:10px;flex-wrap:wrap">
+    <button class="btn" id="reaAddWrittenScene" type="button">＋ Ajouter cette scène au scénario</button>
+    <button class="btn secondary" id="reaClearWrittenScene" type="button">Effacer le brouillon de scène</button>
+   </div>
+   <div class="status" id="reaWriteSceneStatus" role="status" aria-live="polite">Aucune scène ajoutée pour le moment.</div>
+  </div>
+  <div class="filebox" style="margin-top:10px">
+   <label for="reaScenarioFile">Importer un scénario (.txt, .md, .fountain)</label>
+   <input id="reaScenarioFile" type="file" accept=".txt,.md,.fountain,text/plain,text/markdown">
+   <div class="hint" id="reaScenarioFileName">Aucun scénario importé.</div>
+  </div>
+  <label for="reaScenarioText">Ou coller / écrire le scénario ici</label>
+  <textarea id="reaScenarioText" rows="10" placeholder="INT. MAISON — JOUR
+
+Amina entre dans la pièce. Elle cherche son téléphone.
+
+AMINA
+Où est-ce que je l'ai posé ?
+
+EXT. RUE — SOIR
+
+Amina retrouve son frère devant la maison." style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;background:#15130f;color:var(--white);border:1px solid var(--line);font:inherit;resize:vertical"></textarea>
+  <div class="row" style="margin-top:10px;flex-wrap:wrap">
+   <button class="btn" id="reaBuildScenario" type="button">Découper le scénario en scènes</button>
+   <button class="btn secondary" id="reaExportScenario" type="button" disabled>Exporter le dossier de scènes (JSON)</button>
+  </div>
+  <div class="status" id="reaScenarioStatus" role="status" aria-live="polite">En attente du scénario. Importe un fichier ou colle ton texte.</div>
+  <div id="reaScenarioResults" style="margin-top:12px"></div>
+ </div>
 </section>
+<script>
+(()=> {
+ 'use strict';
+ const byId=id=>document.getElementById(id);
+ const file=byId('reaScenarioFile'), text=byId('reaScenarioText');
+ const status=byId('reaScenarioStatus'), results=byId('reaScenarioResults');
+ const build=byId('reaBuildScenario'), exportBtn=byId('reaExportScenario');
+ let production=null;
+ const writeSceneFields=['reaWriteSceneType','reaWriteScenePlace','reaWriteSceneTime','reaWriteSceneBody'];
+ const writeSceneStatus=byId('reaWriteSceneStatus');
+ const draftKey='melova_rea_scene_draft_v1';
+ try{const saved=JSON.parse(localStorage.getItem(draftKey)||'null');if(saved){writeSceneFields.forEach(id=>{if(saved[id]!==undefined)byId(id).value=saved[id];});writeSceneStatus.textContent='Brouillon de scène restauré depuis ce navigateur.';}}catch(e){}
+ writeSceneFields.forEach(id=>byId(id).addEventListener('input',()=>{try{const draft={};writeSceneFields.forEach(k=>draft[k]=byId(k).value);localStorage.setItem(draftKey,JSON.stringify(draft));}catch(e){}}));
+ byId('reaAddWrittenScene').addEventListener('click',()=>{
+   const place=byId('reaWriteScenePlace').value.trim(), body=byId('reaWriteSceneBody').value.trim();
+   if(!place||!body){writeSceneStatus.textContent='Indique le lieu et rédige les actions ou dialogues avant d’ajouter la scène.';return;}
+   const heading=byId('reaWriteSceneType').value+' '+place.toUpperCase()+' — '+byId('reaWriteSceneTime').value;
+   const block=heading+'\n'+body;
+   text.value=(text.value.trim()?text.value.trim()+'\n\n':'')+block+'\n';
+   if(!byId('reaScenarioTitle').value.trim())byId('reaScenarioTitle').value='Mon scénario';
+   byId('reaWriteSceneBody').value='';
+   try{const draft={};writeSceneFields.forEach(k=>draft[k]=byId(k).value);localStorage.setItem(draftKey,JSON.stringify(draft));}catch(e){}
+   writeSceneStatus.textContent='✓ Scène ajoutée au scénario complet. Tu peux écrire la scène suivante ou découper le scénario en scènes.';
+   status.textContent='Une scène a été ajoutée. Continue l’écriture ou prépare le découpage.';
+ });
+ byId('reaClearWrittenScene').addEventListener('click',()=>{byId('reaWriteSceneBody').value='';try{localStorage.removeItem(draftKey);}catch(e){}writeSceneStatus.textContent='Brouillon de scène effacé. Le scénario déjà assemblé est conservé.';});
+ const scenePattern=/^(INT\.?\s*\/\s*EXT\.?|EXT\.?\s*\/\s*INT\.?|INT\.?\/EXT\.?|INT\/EXT|I\/E\.?|INT\.?|EXT\.?|EST\.?)(?:\s+|$)/i;
+ function splitSceneHeading(heading){
+   const clean=heading.replace(/\s+#?[\w.-]+#?\s*$/,'').trim();
+   const parts=clean.split(/\s+[—–-]\s+/);
+   return {heading:clean,place:(parts[0]||clean).replace(scenePattern,'').trim(),time:parts.slice(1).join(' — ').trim()||'Non précisé'};
+ }
+ function parseScenario(raw){
+   const lines=raw.replace(/\r/g,'').split('\n');
+   const scenes=[]; let current=null, preamble=[];
+   const finish=()=>{if(current){current.text=current.lines.join('\n').trim();delete current.lines;scenes.push(current);current=null;}};
+   for(const rawLine of lines){
+     const line=rawLine.trim();
+     if(scenePattern.test(line)){
+       finish();
+       const info=splitSceneHeading(line);
+       current={number:scenes.length+1,heading:info.heading,environment:info.place,time:info.time,lines:[]};
+     } else if(current){current.lines.push(rawLine);}
+     else if(line){preamble.push(line);}
+   }
+   finish();
+   if(!scenes.length && raw.trim()){
+     scenes.push({number:1,heading:'Scénario complet — scène à découper manuellement',environment:'À déterminer',time:'À déterminer',text:raw.trim()});
+   }
+   const chars=new Set();
+   scenes.forEach(scene=>{
+     (scene.text||'').split('\n').forEach(line=>{
+       const v=line.trim();
+       if(/^[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ0-9 .'’()_-]{1,35}$/.test(v) &&
+          !/^(INT|EXT|EST|CUT TO|FADE IN|FADE OUT|DISSOLVE TO|CONTINUED|THE END)$/.test(v) &&
+          !/^(JOUR|NUIT|MATIN|SOIR)$/.test(v)) chars.add(v);
+     });
+   });
+   return {scenes,characters:[...chars].sort(),preamble};
+ }
+ function render(data){
+   results.replaceChildren();
+   const summary=document.createElement('p');
+   summary.className='hint';
+   summary.textContent=data.scenes.length+' scène(s) repérée(s) · '+data.characters.length+' personnage(s) potentiel(s). Vérifie les lieux, horaires et noms avant la préparation du tournage.';
+   results.appendChild(summary);
+   if(data.characters.length){
+     const h=document.createElement('strong'); h.textContent='Personnages détectés (à confirmer)'; results.appendChild(h);
+     const p=document.createElement('p'); p.className='hint'; p.textContent=data.characters.join(' · '); results.appendChild(p);
+   }
+   data.scenes.forEach(scene=>{
+     const card=document.createElement('div');
+     card.className='filebox'; card.style.marginTop='8px';
+     const h=document.createElement('strong'); h.textContent='Scène '+scene.number+' — '+scene.heading; card.appendChild(h);
+     const meta=document.createElement('p'); meta.className='hint'; meta.textContent='Lieu : '+(scene.environment||'À préciser')+' · Moment : '+scene.time; card.appendChild(meta);
+     const body=document.createElement('p'); body.className='hint'; body.style.whiteSpace='pre-wrap';
+     const excerpt=(scene.text||'').trim(); body.textContent=excerpt.length>500?excerpt.slice(0,500)+'…':excerpt||'Description à compléter.'; card.appendChild(body);
+     results.appendChild(card);
+   });
+ }
+ file.addEventListener('change',()=>{
+   const f=file.files&&file.files[0]; if(!f)return;
+   byId('reaScenarioFileName').textContent=f.name+' · '+(f.size/1024).toFixed(1)+' Ko';
+   const reader=new FileReader();
+   reader.onload=()=>{text.value=String(reader.result||'');status.textContent='Scénario importé. Clique sur « Découper le scénario en scènes » pour préparer le découpage.';production=null;exportBtn.disabled=true;results.replaceChildren();};
+   reader.onerror=()=>{status.textContent='Lecture impossible. Essaie un fichier texte UTF-8 ou colle le scénario directement.';};
+   reader.readAsText(f);
+ });
+ byId('reaScenarioFormat').addEventListener('change',()=>{
+   const isSeries=byId('reaScenarioFormat').value==='Série';
+   byId('reaScenarioSeason').disabled=!isSeries; byId('reaScenarioEpisode').disabled=!isSeries;
+ });
+ byId('reaScenarioFormat').dispatchEvent(new Event('change'));
+ build.addEventListener('click',()=>{
+   const raw=text.value.trim();
+   if(!raw){status.textContent='Ajoute ou importe d’abord le scénario.';return;}
+   const data=parseScenario(raw);
+   production={
+     project:'MELOVA REA VIDEO',
+     format:byId('reaScenarioFormat').value,
+     title:byId('reaScenarioTitle').value.trim()||'Projet sans titre',
+     season:byId('reaScenarioFormat').value==='Série'?(Number(byId('reaScenarioSeason').value)||null):null,
+     episode:byId('reaScenarioFormat').value==='Série'?(Number(byId('reaScenarioEpisode').value)||null):null,
+     createdAt:new Date().toISOString(),
+     sceneCount:data.scenes.length,
+     charactersToConfirm:data.characters,
+     scenes:data.scenes,
+     originalScenario:raw,
+     generationStatus:'Dossier de scènes préparé localement. Aucune vidéo générée.'
+   };
+   render(data); exportBtn.disabled=false;
+   status.textContent='Découpage terminé : '+data.scenes.length+' scène(s). Le dossier peut être exporté pour la préparation de la production.';
+ });
+ exportBtn.addEventListener('click',()=>{
+   if(!production)return;
+   const blob=new Blob([JSON.stringify(production,null,2)],{type:'application/json'});
+   const url=URL.createObjectURL(blob), a=document.createElement('a');
+   const base=(production.title||'MELOVA_REA').replace(/[^a-z0-9_-]+/gi,'_').slice(0,60);
+   a.href=url;a.download='MELOVA_REA_Dossier_Scenes_'+base+'.json';
+   document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),1000);
+   status.textContent='Dossier de scènes exporté. Il contient le scénario, les scènes et les personnages potentiels.';
+ });
+})();
+</script>
+
 <script>
 (()=>{
  const $=id=>document.getElementById(id);
